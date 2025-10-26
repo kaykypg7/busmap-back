@@ -6,7 +6,7 @@ import reactor.core.publisher.Mono;
 
 @RequestMapping("/api")
 @RestController
-@CrossOrigin(origins = "http://localhost:8080")
+@CrossOrigin(origins = "https://busmap-front.onrender.com")
 public class Controller {
 
     private final sptransApiService sptransApiService;
