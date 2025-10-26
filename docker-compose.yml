@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  busmap-back:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: busmap-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - SPTRANS_API_TOKEN=${SPTRANS_API_TOKEN}
+    restart: unless-stopped
+    networks:
+      - busmap-network
+
+networks:
+  busmap-network:
+    driver: bridge
+
